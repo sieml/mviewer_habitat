@@ -110,181 +110,80 @@
 </style>
 
 <script>
-
-	var nv_median_proprietaires = [];
-	var nv_median_locataires    = [];
-	var nv_median_total         = [];
-	var taux_pauvrete_proprietaires = [];
-	var taux_pauvrete_locataires    = [];
-	var taux_pauvrete_total         = [];
-	var lib_geo = [];
+	var filosofiData = {};
 
 	{{#features}}
-		nv_median_proprietaires.push('{{nv_median_proprietaires}}');
-		nv_median_locataires.push('{{nv_median_locataires}}');
-		nv_median_total.push('{{nv_median_total}}');
-		taux_pauvrete_proprietaires.push('{{taux_pauvrete_proprietaires}}');
-		taux_pauvrete_locataires.push('{{taux_pauvrete_locataires}}');
-		taux_pauvrete_total.push('{{taux_pauvrete_total}}');
-		lib_geo.push('{{lib_geo}}');
+	filosofiData = {
+		nv: ['{{nv_median_proprietaires}}', '{{nv_median_locataires}}', '{{nv_median_total}}'],
+		nvDep: '{{nv_median_total_dep}}',
+		tx: ['{{taux_pauvrete_proprietaires}}', '{{taux_pauvrete_locataires}}', '{{taux_pauvrete_total}}'],
+		txDep: '{{taux_pauvrete_total_dep}}'
+	};
 	{{/features}}
 
 	var filosofiCharts = {};
 
-	filosofiCharts.getData = function() {
-		filosofiCharts.drawChartNiveauVie();
-		filosofiCharts.drawChartTauxPauvrete();
+	filosofiCharts.draw = function(id, raw, rawDep, title, decimals, unit) {
+		var ctx = document.getElementById(id);
+		ctx.getContext("2d").canvas.width  = 100;
+		ctx.getContext("2d").canvas.height = 55;
+
+		var toNumber = function(v) {
+			return isNaN(parseFloat(v)) ? null : parseFloat(v);
+		};
+
+		var values = raw.map(toNumber);
+		var labels = ['Propriétaires', 'Locataires', 'Total'];
+		var colors = ['#005EA8', '#005EA8', '#005EA8'];
+
+		// Message si aucune donnée communale
+		if (values.every(function(v) { return v === null; })) {
+			ctx.style.display = 'none';
+			var msg = document.createElement('div');
+			msg.className = 'no-data-msg';
+			msg.innerHTML = '🔒 Données confidentielles';
+			ctx.parentElement.insertBefore(msg, ctx);
+			return;
+		}
+
+		if (toNumber(rawDep) !== null) {
+			values.push(toNumber(rawDep));
+			labels.push('Département');
+			colors.push('#E67E22');
+		}
+
+		var max = Math.max.apply(null, values) * 1.2;
+
+		new Chart(ctx, {
+			type: 'bar',
+			data: {
+				labels: labels,
+				datasets: [{ label: title, backgroundColor: colors, data: values }]
+			},
+			options: {
+				legend: { display: false },
+				scales: {
+					yAxes: [{ ticks: { beginAtZero: true, max: max } }]
+				},
+				tooltips: {
+					titleFontFamily: "roboto_bold",
+					titleFontSize: 13,
+					bodyFontFamily: "roboto_regular",
+					backgroundColor: "rgba(36, 36, 36, 0.85)",
+					callbacks: {
+						label: function(item) {
+							return Number(item.yLabel).toFixed(decimals) + unit;
+						}
+					}
+				}
+			}
+		});
 	};
 
-filosofiCharts.drawChartNiveauVie = function() {
-    var ctx = document.getElementById("ChartNiveauVie");
-    ctx.getContext("2d").canvas.width  = 100;
-    ctx.getContext("2d").canvas.height = 55;
-
-    var rawValues = [
-        nv_median_proprietaires[0],
-        nv_median_locataires[0],
-        nv_median_total[0]
-    ];
-
-    // Valeur manquante = vide, "nd", "NS", ou NaN
-    var isEmpty = function(v) {
-        return v === '' || v === undefined || v === null || v === 'nd' || v === 'NS' || isNaN(parseFloat(v));
-    };
-
-    var values = rawValues.map(function(v) {
-        return isEmpty(v) ? null : parseFloat(v);
-    });
-
-    var colors = values.map(function(v) {
-        return v === null ? "#cccccc" : "#005EA8";
-    });
-
-    var allMissing = values.every(function(v) { return v === null; });
-
-    // Si toutes les données sont manquantes, afficher un message
-    if (allMissing) {
-        var wrapper = ctx.parentElement;
-        ctx.style.display = 'none';
-        if (!wrapper.querySelector('.no-data-msg')) {
-            var msg = document.createElement('div');
-            msg.className = 'no-data-msg';
-            msg.innerHTML = '🔒 Données confidentielles';
-            wrapper.insertBefore(msg, ctx);
-        }
-        return;
-    }
-
-    var validValues = values.filter(function(v) { return v !== null; });
-    var maxscale = Math.max.apply(null, validValues) * 1.2;
-
-    new Chart(ctx, {
-        type: 'bar',
-        data: {
-            labels: ['Propriétaires', 'Locataires', 'Total'],
-            datasets: [{
-                label: 'Niveau de vie médian (€)',
-                backgroundColor: colors,
-                borderColor: colors,
-                borderWidth: 1,
-                borderSkipped: 'left',
-                data: values
-            }]
-        },
-        options: {
-            legend: { display: false },
-            scales: {
-                yAxes: [{ ticks: { beginAtZero: false, max: maxscale } }]
-            },
-            tooltips: {
-                titleFontFamily: "roboto_bold",
-                titleFontSize: 13,
-                bodyFontFamily: "roboto_regular",
-                backgroundColor: "rgba(36, 36, 36, 0.85)",
-                callbacks: {
-                    label: function(tooltipItem) {
-                        if (tooltipItem.value === null) return 'Donnée confidentielle';
-                        return parseFloat(tooltipItem.value).toFixed(0) + " €";
-                    }
-                }
-            }
-        }
-    });
-};
-
-filosofiCharts.drawChartTauxPauvrete = function() {
-    var ctx = document.getElementById("ChartTauxPauvrete");
-    ctx.getContext("2d").canvas.width  = 100;
-    ctx.getContext("2d").canvas.height = 55;
-
-    var rawValues = [
-        taux_pauvrete_proprietaires[0],
-        taux_pauvrete_locataires[0],
-        taux_pauvrete_total[0]
-    ];
-
-    var isEmpty = function(v) {
-        return v === '' || v === undefined || v === null || v === 'nd' || v === 'NS' || isNaN(parseFloat(v));
-    };
-
-    var values = rawValues.map(function(v) {
-        return isEmpty(v) ? null : parseFloat(v);
-    });
-
-    var colors = values.map(function(v) {
-        return v === null ? "#cccccc" : "#005EA8";
-    });
-
-    var allMissing = values.every(function(v) { return v === null; });
-
-    if (allMissing) {
-        var wrapper = ctx.parentElement;
-        ctx.style.display = 'none';
-        if (!wrapper.querySelector('.no-data-msg')) {
-            var msg = document.createElement('div');
-            msg.className = 'no-data-msg';
-            msg.innerHTML = '🔒 Données confidentielles';
-            wrapper.insertBefore(msg, ctx);
-        }
-        return;
-    }
-
-    var validValues = values.filter(function(v) { return v !== null; });
-    var maxscale = Math.max.apply(null, validValues) * 1.2;
-
-    new Chart(ctx, {
-        type: 'bar',
-        data: {
-            labels: ['Propriétaires', 'Locataires', 'Total'],
-            datasets: [{
-                label: 'Taux de pauvreté (%)',
-                backgroundColor: colors,
-                borderColor: colors,
-                borderWidth: 1,
-                borderSkipped: 'left',
-                data: values
-            }]
-        },
-        options: {
-            legend: { display: false },
-            scales: {
-                yAxes: [{ ticks: { beginAtZero: true, max: maxscale } }]
-            },
-            tooltips: {
-                titleFontFamily: "roboto_bold",
-                titleFontSize: 13,
-                bodyFontFamily: "roboto_regular",
-                backgroundColor: "rgba(36, 36, 36, 0.85)",
-                callbacks: {
-                    label: function(tooltipItem) {
-                        if (tooltipItem.value === null) return 'Donnée confidentielle';
-                        return parseFloat(tooltipItem.value).toFixed(1) + " %";
-                    }
-                }
-            }
-        }
-    });
-};
+	filosofiCharts.getData = function() {
+		filosofiCharts.draw("ChartNiveauVie", filosofiData.nv, filosofiData.nvDep, 'Niveau de vie médian (€)', 0, ' €');
+		filosofiCharts.draw("ChartTauxPauvrete", filosofiData.tx, filosofiData.txDep, 'Taux de pauvreté (%)', 1, ' %');
+	};
 
 	if (typeof Chart === 'function') {
 		filosofiCharts.getData();
@@ -293,5 +192,4 @@ filosofiCharts.drawChartTauxPauvrete = function() {
 			filosofiCharts.getData();
 		});
 	}
-
 </script>

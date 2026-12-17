@@ -85,6 +85,7 @@
     {{#features}}
         med_niveau_de_vie_dep.push('{{med_niveau_de_vie_dep}}');	
 	{{/features}}
+
 	var nom_officiel=[];
 	{{#features}}
 		nom_officiel.push(`{{{nom_officiel}}}`);
@@ -99,10 +100,7 @@
 	{{#features}}
 		echelle.push(`{{{echelle}}}`);
 	{{/features}}	
-console.log("Echelle :", echelle[0]);
-console.log("Valeur commune :", med_niveau_de_vie[0]);
-console.log("Valeur comparaison :", med_niveau_de_vie_comp[0]);
-console.log("Valeur département :", med_niveau_de_vie_dep[0]);	
+
 
     var indicateurTypMen_b = {};
 
