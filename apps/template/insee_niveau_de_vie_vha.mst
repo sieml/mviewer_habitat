@@ -80,6 +80,10 @@
 		med_niveau_de_vie_comp.push('{{med_niveau_de_vie_comp}}');
 	{{/features}}	
 	
+   // Valeur du département
+    var med_niveau_de_vie_dep = [];
+    {{#features}}
+        med_niveau_de_vie_dep.push('{{med_niveau_de_vie_dep}}');	
 	
 	var nom_officiel=[];
 	{{#features}}
@@ -97,20 +101,39 @@
 	{{/features}}	
 	
 
-	var indicateurTypMen_b = {};
-	if (echelle === 'Commune'){
-		indicateurTypMen_b.getData = function() {
-			var data = {ChartTypoMen2: {labels:[nom_officiel,nom_officiel_comp,'Maine-et-Loire'], data: {datasets: [[med_niveau_de_vie,med_niveau_de_vie_comp,med_niveau_de_vie_dep]]}}};
-			indicateurTypMen_b.drawChart(data);
-		};
+    var indicateurTypMen_b = {};
 
-	} else {
-	
-		indicateurTypMen_b.getData = function() {
-			var data = {ChartTypoMen2: {labels:[nom_officiel,nom_officiel_comp], data: {datasets: [[med_niveau_de_vie,med_niveau_de_vie_comp]]}}};
-			indicateurTypMen_b.drawChart(data);
-		};
-	}
+    indicateurTypMen_b.getData = function() {
+
+        var labels = [
+            nom_officiel[0],
+            nom_officiel_comp[0]
+        ];
+
+        var valeurs = [
+            Number(med_niveau_de_vie[0]),
+            Number(med_niveau_de_vie_comp[0])
+        ];
+
+        // Ajout du département uniquement à l'échelle communale
+        if (echelle[0] === 'Commune') {
+
+            labels.push('Maine-et-Loire');
+
+            valeurs.push(Number(med_niveau_de_vie_dep[0]));
+
+        }
+        var data = {
+            ChartTypoMen2: {
+                labels: labels,
+                data: {
+                    datasets: [valeurs]
+                }
+            }
+        };
+
+        indicateurTypMen_b.drawChart(data);
+    };
 
 	indicateurTypMen_b.drawChart = function (data) {
 			var ctx2 = document.getElementById("ChartTypoMen2");
