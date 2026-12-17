@@ -84,7 +84,7 @@
     var med_niveau_de_vie_dep = [];
     {{#features}}
         med_niveau_de_vie_dep.push('{{med_niveau_de_vie_dep}}');	
-	
+	{{/features}}
 	var nom_officiel=[];
 	{{#features}}
 		nom_officiel.push(`{{{nom_officiel}}}`);
