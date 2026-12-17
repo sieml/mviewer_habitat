@@ -103,7 +103,12 @@
 
 <script>
 
-	
+function decodeHTML(html) {
+    var txt = document.createElement('textarea');
+    txt.innerHTML = html;
+    return txt.value;
+}
+
 	var nb_pers_seule=[];
 	{{#features}}
 		nb_pers_seule.push('{{nb_pers_seule}}');
@@ -157,11 +162,11 @@
 
 	var nom_officiel=[];
 	{{#features}}
-		nom_officiel.push('{{nom_officiel}}');
+		nom_officiel.push(decodeHTML('{{{nom_officiel}}}'));
 	{{/features}}	
 	var nom_officiel_comp=[];
 	{{#features}}
-		nom_officiel_comp.push('{{nom_officiel_comp}}');
+		nom_officiel_comp.push(decodeHTML('{{{nom_officiel_comp}}}'));
 	{{/features}}	
 
 
