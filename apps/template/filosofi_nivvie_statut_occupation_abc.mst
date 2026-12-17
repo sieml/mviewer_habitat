@@ -10,36 +10,42 @@
 				<!-- Niveau de vie médian -->
 				<div class="row" style="margin-bottom:10px;">
 
-					<div class="col-xs-2" style="padding-right:0px; margin-top:3%;">
-						<div class="row">
-							<div class="col-xs-2" style="padding-right:0px;">
-								<img src="./apps/template/img/revenu.png" style="width:60px; margin-top:50%; ">
-							</div>
-							<div class="col-xs-8" style="padding-right:0px; margin-left:15%;margin-top:5%;">	
-								<div class="number" style="text-align:left; font-size:24px;">
-									{{nv_median_total}}
-								</div>
-								<div class="title-number" style="text-align: left;">
-									<p>Revenu annuel médian annuel (€)</p>
-								</div>					
-							</div>	
-						</div>
-						<div class="row">
-							<div class="col-xs-2" style="padding-right:0px;">
-								<img src="./apps/template/img/part.png" style="width:60px; margin-top:50%;">
-							</div>
-							<div class="col-xs-8" style="padding-right:0px; margin-left:15%;margin-top:5%;">	
-								<div class="number" style="text-align:left; font-size:24px;">
-									{{taux_pauvrete_total}}%
-								</div>
-								<div class="title-number" style="text-align: left;">
-									<p>Taux de pauvreté</br></p>
-								</div>
-
-							</div>
-						</div>
-					</div>
-
+                <div class="col-xs-2" style="padding-right:0px; margin-top:3%;">
+                    <div class="row">
+                        <div class="col-xs-2" style="padding-right:0px;">
+                            <img src="./apps/template/img/revenu.png" style="width:60px; margin-top:50%;">
+                        </div>
+                        <div class="col-xs-8" style="padding-right:0px; margin-left:15%; margin-top:5%;">
+                            <div class="number" style="text-align:left; font-size:24px;">
+                                {{nv_median_total}}
+                            </div>
+                            <div class="title-number" style="text-align:left;">
+                                <p style="margin-bottom:0;">Niveau de vie annuel médian (€)</p>
+                                <!-- AJOUT -->
+                                {{#nv_median_total_dep}}
+                                <p class="dep-value">Département : {{nv_median_total_dep}} €</p>
+                                {{/nv_median_total_dep}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-2" style="padding-right:0px;">
+                            <img src="./apps/template/img/part.png" style="width:60px; margin-top:50%;">
+                        </div>
+                        <div class="col-xs-8" style="padding-right:0px; margin-left:15%; margin-top:5%;">
+                            <div class="number" style="text-align:left; font-size:24px;">
+                                {{taux_pauvrete_total}}%
+                            </div>
+                            <div class="title-number" style="text-align:left;">
+                                <p style="margin-bottom:0;">Taux de pauvreté</p>
+                                <!-- AJOUT -->
+                                {{#taux_pauvrete_total_dep}}
+                                <p class="dep-value">Département : {{taux_pauvrete_total_dep}} %</p>
+                                {{/taux_pauvrete_total_dep}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
 					<div class="col-xs-3" style="margin-left:3%;">
 						<canvas id="ChartNiveauVie"></canvas>
