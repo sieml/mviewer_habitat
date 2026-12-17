@@ -89,11 +89,11 @@
 	//Récupération des attributs
 	var nom_officiel=[];
 	{{#features}}
-		nom_officiel.push('{{nom_officiel}}');
+		nom_officiel.push(`{{{nom_officiel}}}`);
 	{{/features}}
 	var nom_officiel_comp=[];
 	{{#features}}
-		nom_officiel_comp.push('{{nom_officiel_comp}}');
+		nom_officiel_comp.push(`{{{nom_officiel_comp}}}`);
 	{{/features}}	
 	var nb_logements=[];
 	{{#features}}
