@@ -91,13 +91,26 @@
 		nom_officiel_comp.push(`{{{nom_officiel_comp}}}`);
 	{{/features}}	
 		
-
+	var echelle=[];
+	{{#features}}
+		echelle.push(`{{{echelle}}}`);
+	{{/features}}	
 	
+
 	var indicateurTypMen_b = {};
-	indicateurTypMen_b.getData = function() {
-		var data = {ChartTypoMen2: {labels:[nom_officiel,nom_officiel_comp], data: {datasets: [[med_niveau_de_vie,med_niveau_de_vie_comp]]}}};
-		indicateurTypMen_b.drawChart(data);
-	};
+	if (echelle === 'Commune'){
+		indicateurTypMen_b.getData = function() {
+			var data = {ChartTypoMen2: {labels:[nom_officiel,nom_officiel_comp,'Maine-et-Loire'], data: {datasets: [[med_niveau_de_vie,med_niveau_de_vie_comp,med_niveau_de_vie_dep]]}}};
+			indicateurTypMen_b.drawChart(data);
+		};
+
+	} else {
+	
+		indicateurTypMen_b.getData = function() {
+			var data = {ChartTypoMen2: {labels:[nom_officiel,nom_officiel_comp], data: {datasets: [[med_niveau_de_vie,med_niveau_de_vie_comp]]}}};
+			indicateurTypMen_b.drawChart(data);
+		};
+	}
 
 	indicateurTypMen_b.drawChart = function (data) {
 			var ctx2 = document.getElementById("ChartTypoMen2");
