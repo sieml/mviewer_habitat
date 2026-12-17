@@ -139,6 +139,7 @@
 </style>
 
 
+
 <script>
     var tx_20m = [];
     {{#features}}
@@ -170,15 +171,14 @@
         tx_65p_comp.push('{{tx_65p_comp}}');
     {{/features}}
 
-    var nom_officiel = [];
-    {{#features}}
-        nom_officiel.push('{{{nom_officiel}}}');
-    {{/features}}
-
-    var nom_officiel_comp = [];
-    {{#features}}
-        nom_officiel_comp.push('{{nom_officiel_comp}}');
-    {{/features}}
+	var nom_officiel = [];
+	{{#features}}
+		nom_officiel.push(`{{{nom_officiel}}}`);
+	{{/features}}
+	var nom_officiel_comp = [];
+	{{#features}}
+		nom_officiel_comp.push(`{{{nom_officiel_comp}}}`);
+	{{/features}}
 
 
     var indicateurPopAge_b = {};
