@@ -329,7 +329,7 @@ Source : INSEE (RP)"
 				</ccfilters>
 				<template url=""/>
 				</layer>			
-				<layer 	id="obs_habitat:geo_vm_rpls_vha" 
+				<layer 	id="obs_habitat:geo_vm_rpls_vha_2" 
 						name="Typologie des logements sociaux" 
 						visible="false" 
 						attributefilter="true" attributefield="echelle" attributevalues="Commune déléguée,Commune,EPCI" attributelabel="Échelle" attributefilterenabled="true"

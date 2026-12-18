@@ -139,7 +139,10 @@
 		};
 
 		var values = raw.map(toNumber);
-		var labels = ['Propriétaires', 'Locataires', 'Total'];
+
+		var labels = ['Propriétaires', 'Locataires', 'Total'].map(function(l, i) {
+			return values[i] === null ? l + ' (NC)' : l;
+		});
 		var colors = ['#005EA8', '#005EA8', '#005EA8'];
 
 		// Message si aucune donnée communale
