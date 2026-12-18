@@ -110,7 +110,7 @@
 	var indicateurLog = {};
 
 	indicateurLog.getData = function() {
-		var data = {ChartLog: {labels:["1", "2","3","4","5","6","7","8" ], data: {datasets: [[tx_cat_1,tx_cat_2,tx_cat_3,tx_cat_4,tx_cat_5,tx_cat_6,tx_cat_7,tx_cat_8]]}}};
+		var data = {ChartLog: {labels:["Grand luxe", "Luxe","Très confortable","Confortable","Assez confortable","Ordinaire","Logement dégradé","Logement insalubre" ], data: {datasets: [[tx_cat_1,tx_cat_2,tx_cat_3,tx_cat_4,tx_cat_5,tx_cat_6,tx_cat_7,tx_cat_8]]}}};
 		indicateurLog.drawChart(data);
 	};
 
