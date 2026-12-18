@@ -15,14 +15,14 @@
 							</div>
 							<div class="col-xs-8" style="padding-right:0px; margin-left:15%;margin-top:5%;">	
 								<div class="number" style="text-align:left;font-size:24px;">
-									{{ind_construction}}%
+									{{ind_construction}}
 								</div>
 								<div class="title-number" style="text-align: left;">
 	    							<p>Indice de construction</p>
 								</div>
 
 								<div class="title-number" style="text-align:left;">
-									<p>{{ind_construction_interco}}% pour l'EPCI</p>
+									<p>{{ind_construction_interco}} pour l'EPCI</p>
 								</div>	
 
 							</div>	
