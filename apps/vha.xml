@@ -409,7 +409,6 @@ Source : INSEE (RP)"
 						exclusive="true"
 						infopanel="bottom-panel"
 						infoformat="application/vnd.ogc.gml" featurecount="5"
-						timefilter="true" timecontrol="slider" timemin="2021" timemax="2024"
 						url="https://sieml.sirap.fr/geoserver/wms?authkey=a5d5bb8b-c457-4c01-8e43-71814b8dfb2a" 
 						attribution="Source : RPLS" 
 						
@@ -456,7 +455,7 @@ Source : INSEE (RP)"
 						infoformat="application/vnd.ogc.gml" featurecount="5"
 						timefilter="true" timecontrol="slider" timemin="2021" timemax="2025"
 						url="https://sieml.sirap.fr/geoserver/wms?authkey=a5d5bb8b-c457-4c01-8e43-71814b8dfb2a" 
-						attribution="Source : CREHA OUEST (Demandes et attributions de logements sociaux au 1er janvier)" 
+						attribution="Nombre de demandes pour une attribution. Source : CREHA OUEST (Demandes et attributions de logements sociaux au 1er janvier)" 
 						
 				>
 				<template url="./apps/template/_creha_ouest_tx_demandes_satisfaites_vha.mst"></template>
