@@ -352,7 +352,7 @@ Source : INSEE (RP)"
 				>
 				<template url="./apps/template/_rpls_type_logements_sociaux_vha.mst"></template>
 				</layer> 
-				<layer 	id="obs_habitat:geo_vm_rpls_vha" 
+				<layer 	id="obs_habitat:geo_vm_rpls_vha_3" 
 						name="Vacance du parc social" 
 						visible="false" 
 						attributefilter="true" attributefield="echelle" attributevalues="Commune déléguée,Commune,EPCI" attributelabel="Échelle" attributefilterenabled="true"
@@ -373,7 +373,7 @@ Source : INSEE (RP)"
 				>
 				<template url="./apps/template/_rpls_tx_vacance.mst"></template>
 				</layer>				
-				<layer 	id="obs_habitat:geo_vm_rpls_vha" 
+				<layer 	id="obs_habitat:geo_vm_rpls_vha_4" 
 						name="Financement des logements sociaux" 
 						visible="false" 
 						attributefilter="true" attributefield="echelle" attributevalues="Commune déléguée,Commune,EPCI" attributelabel="Échelle" attributefilterenabled="true"
