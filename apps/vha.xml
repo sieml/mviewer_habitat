@@ -323,7 +323,7 @@ Source : INSEE (RP)"
 					url="https://sieml.sirap.fr/geoserver/wms?authkey=a5d5bb8b-c457-4c01-8e43-71814b8dfb2a" 
 					attribution="Source: RPLS" >
 				<ccfilters logicaloperator="and" nofilterlabel="Toutes">
-				<filter label="Bailleur" field="nom_bailleur" values="Immobilière Podeliha,OPH de Maine-et-Loire,SA HLM Logi-Ouest" multiselection="true"/>
+				<filter label="Bailleur" field="nom_bailleur" values="Immobilière Podeliha,Meldomys,SA HLM Logi-Ouest" multiselection="true"/>
 				<filter label="Nombre de pièces" field="nbpiece" values="1,2,3,4,5,6" multiselection="true"/>
 				<filter label="Année de construction" field="construct_cat" values="Avant 1950,1950-1970,1970-1990,1990-2010,Après 2010" multiselection="true"/>
 				</ccfilters>
