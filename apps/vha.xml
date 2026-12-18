@@ -533,7 +533,7 @@ Source : INSEE (RP)"
 						queryable="true"
 						exclusive="true"
 						infopanel="bottom-panel"
-						filter="code_siren_des_epci = '0244900809' and millesime = '2023-01-01'"
+						filter="code_siren_des_epci = '0200071868' and annee = '2023-01-01'"
 						infoformat="application/vnd.ogc.gml" featurecount="5"
 						
 						style="" 
