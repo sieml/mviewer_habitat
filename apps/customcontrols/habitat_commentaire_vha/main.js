@@ -47,7 +47,10 @@ var layerComments = {
     "obs_habitatgeo_vm_insee_med_niveau_de_vie": 'La médiane du niveau de vie des habitants de la CCVHA est sensiblement égale à la médiane départementale.',
     "obs_habitatgeo_vm_insee_emploi":"Le territoire de la CCVHA a une vocation principalement résidentielle. Les habitants ont tendance à partir travailler en dehors du territoire (degré variable en fonction des communes).",
     "obs_habitatgeo_vm_rpls_vha_4":"Les communes déléguées de Châteauneuf-sur-Sarthe et Champigné sont celles qui ont le taux de logements sociaux le plus élevé (respectivement 17.8% et 19%).",
-    "obs_habitatgeo_vm_rpls_vha_2":"Le parc social est composé majoritairement de grands logements (79% de T4 et plus), alors même que la demande émane en grande partie de petits ménages"
+    "obs_habitatgeo_vm_rpls_vha_2":"Le parc social est composé majoritairement de grands logements (79% de T4 et plus), alors même que la demande émane en grande partie de petits ménages",
+    "obs_habitatgeo_vm_creha_ouest_demandes_en_cours_vha":"65% des demandes portent sur les communes du Lion-d’Angers et des Hauts-d’Anjou",
+    "obs_habitatgeo_vm_creha_ouest_demandes_satisfaites_vha":"La pression locative est particulièrement élevée sur des communes limitrophes ou proches de  la métropole angevine, à l’instar de Bécon-les-Granits, Saint-Augustin-des-Bois ou encore Le Lion-d’Angers"
+ 
   };
 
 
