@@ -538,7 +538,7 @@ Source : INSEE (RP)"
 						
 						style="" 
 						url="https://sieml.sirap.fr/geoserver/wms?authkey=a5d5bb8b-c457-4c01-8e43-71814b8dfb2a" 
-						attribution="Source LOVAC, 2020"
+						attribution="Source LOVAC, 2023"
 				>
 				<template url="./apps/template/lovac_tx_lovac_abc.mst"></template>
 				</layer>
