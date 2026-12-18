@@ -366,12 +366,12 @@ Source : INSEE (RP)"
 						style="RPLS : Taux de vacance"
 						infopanel="bottom-panel"
 						infoformat="application/vnd.ogc.gml" featurecount="5"
-						timefilter="true" timecontrol="slider" timemin="2021" timemax="2024"
+						filter="millesime = '2024-01-01' "						
 						url="https://sieml.sirap.fr/geoserver/wms?authkey=a5d5bb8b-c457-4c01-8e43-71814b8dfb2a" 
 						attribution="Source : RPLS" 
 						
 				>
-				<template url="./apps/template/_rpls_tx_vacance.mst"></template>
+				<!--<template url="./apps/template/_rpls_tx_vacance.mst"></template>-->
 				</layer>				
 				<layer 	id="obs_habitat:geo_vm_rpls_vha_4" 
 						name="Financement des logements sociaux" 
