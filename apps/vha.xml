@@ -676,12 +676,11 @@ Source : DGFiP"
 						queryable="true"
 						exclusive="true"
 						infopanel="bottom-panel"
-						filter="codes_siren_des_epci = '200071868' "
+						filter="codes_siren_des_epci = '200071868' and annee = '2022-01-01' "
 						infoformat="application/vnd.ogc.gml" featurecount="5"
-						timefilter="true" timecontrol="slider" timemin="2020" timemax="2023"
 						style="" 
 						url="https://sieml.sirap.fr/geoserver/wms?authkey=a5d5bb8b-c457-4c01-8e43-71814b8dfb2a" 
-						attribution="Source : SITADEL | Traitement : Siéml" 
+						attribution="L'indice de construction est un indicateur de dynamisme de la construction neuve qui mesure le nombre de logements commencés (ou autorisés, selon la source) pour 1 000 habitants sur une période donnée.Source : SITADEL | INSEE (2022)" 
 						
 				>
 				<template url="./apps/template/_indice_construction_vha.mst"></template>
