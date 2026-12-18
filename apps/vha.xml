@@ -266,7 +266,8 @@
 						timefilter="true" timecontrol="slider" timevalues="2010,2015,2021"
 						style="" 
 						url="https://sieml.sirap.fr/geoserver/wms?authkey=a5d5bb8b-c457-4c01-8e43-71814b8dfb2a" 
-						attribution="Source : INSEE (RP)" 
+						attribution="Nombre de personnes exerçant une activité professionnelle sur un territoire donné, qu'elles y résident ou non.
+Source : INSEE (RP)"  
 						
 				>
 				<template url="./apps/template/insee_emploi_vha.mst"></template>
