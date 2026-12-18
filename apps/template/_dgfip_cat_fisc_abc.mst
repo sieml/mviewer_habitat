@@ -107,13 +107,16 @@
 		tx_cat_8.push('{{tx_cat_8}}');
 	{{/features}}	
 
-	var indicateurLog = {};
-
 	indicateurLog.getData = function() {
-		var data = {ChartLog: {labels:["Grand luxe", "Luxe","Très confortable","Confortable","Assez confortable","Ordinaire","Logement dégradé","Logement insalubre" ], data: {datasets: [[tx_cat_1,tx_cat_2,tx_cat_3,tx_cat_4,tx_cat_5,tx_cat_6,tx_cat_7,tx_cat_8]]}}};
+		var vals = [tx_cat_1, tx_cat_2, tx_cat_3, tx_cat_4, tx_cat_5, tx_cat_6, tx_cat_7, tx_cat_8]
+			.map(function(t) { return parseFloat(t[0]); });
+
+		var data = {ChartLog: {
+			labels: ["Grand luxe", "Luxe", "Très confortable", "Confortable", "Assez confortable", "Ordinaire", "Logement dégradé", "Logement insalubre"],
+			data: {datasets: [vals]}
+		}};
 		indicateurLog.drawChart(data);
 	};
-
 	
 	indicateurLog.drawChart = function (data) {
 			var ctx1 = document.getElementById("ChartLog");
@@ -143,9 +146,7 @@
 							}]
 			},
 			  options: {
-				legend: {
-					position: 'right',
-				},
+				legend: { display: false },
 				tooltips: {					
 					titleFontFamily:"roboto_bold",
 					titleFontSize:13,
@@ -153,7 +154,7 @@
 					backgroundColor:"rgba(36, 36, 36, 0.85)",
 					callbacks: {
 						label: function(tooltipItem, data) {
-							return parseFloat(data.datasets[0].data[tooltipItem.index]).toFixed(2).toLocaleString() + "%";
+							return parseFloat(data.datasets[0].data[tooltipItem.index]) + "%";
 
 						}
 					}

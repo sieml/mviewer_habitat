@@ -558,7 +558,7 @@ Source : INSEE (RP)"
 						exclusive="true"
 						infopanel="bottom-panel"			
 						infoformat="application/vnd.ogc.gml" featurecount="5"
-						timefilter="true" timecontrol="slider" timemin="2025" timemax="2025"
+						timefilter="true" timecontrol="slider" timemin="2025" timemax="2026"
 						url="https://sieml.sirap.fr/geoserver/wms?authkey=a5d5bb8b-c457-4c01-8e43-71814b8dfb2a" 
 						attribution="Catégories fiscales 7 et 8. 
 Source : (DGFiP)" 
