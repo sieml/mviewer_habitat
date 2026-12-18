@@ -143,8 +143,8 @@ var nom_officiel_comp=[];
 {{#features}}
 tx_logements_sociaux.push('{{tx_logements_sociaux}}');
 tx_logements_sociaux_comp.push('{{tx_logements_sociaux_comp}}');
-nom_officiel.push('{{nom_officiel}}');
-nom_officiel_comp.push('{{nom_officiel_comp}}');
+nom_officiel.push(`{{{nom_officiel}}}`);
+nom_officiel_comp.push(`{{{nom_officiel_comp}}}`);
 
 chart_data = {{{chart_nb_tx_log_sociaux}}};
 

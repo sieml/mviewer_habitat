@@ -118,7 +118,7 @@ var tx_col = [];
 	{{#features}}
 	  tx_logements_sociaux.push('{{tx_logements_sociaux}}');
 	  tx_logements_sociaux_comp.push('{{tx_logements_sociaux_comp}}');
-	  nom_officiel.push('{{nom_officiel}}');
+	  nom_officiel.push(`{{{nom_officiel}}}`);
 	  tx_t1.push('{{tx_t1}}');
 	  tx_t2.push('{{tx_t2}}');
 	  tx_t3.push('{{tx_t3}}');
